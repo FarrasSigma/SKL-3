@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Report | Pengaduan Masyarakat</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fa;
+    }
+    .navbar {
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      background-color: rgba(33, 37, 41, 0.3);
+    }
+    .navbar.scrolled {
+      background-color: rgba(33, 37, 41, 0.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .hero {
+      min-height: 90vh;
+      background: linear-gradient(135deg, #dc3545, #6610f2);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .form-section {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 3rem;
+      margin-top: -100px;
+      position: relative;
+      z-index: 10;
+    }
+    .btn-gradient {
+      background: linear-gradient(90deg, #6610f2, #0d6efd);
+      border: none;
+      color: white;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 10px 25px;
+      transition: all 0.3s ease;
+    }
+    .btn-gradient:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #0d6efd, #6610f2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"><i class="bi-shield-check me-2"></i>E-REPORT</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <h1 class="fw-bold display-5">Layanan Pengaduan Masyarakat Online</h1>
+      <p class="lead mt-3">Laporkan aspirasi dan aduan Anda secara cepat, aman, dan transparan.</p>
+    </div>
+  </header>
+
+  <!-- Form -->
+  <section class="container form-section" data-aos="fade-up">
+    <h2 class="fw-bold mb-4 text-center">Form Pengaduan</h2>
+    <form id="laporanForm" action="terima-kasih.html">
+      <div class="mb-3">
+        <label class="form-label">Nama Lengkap</label>
+        <input type="text" class="form-control" id="nama" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Kategori Laporan</label>
+        <select class="form-select" id="kategori" required>
+          <option value="">Pilih Kategori</option>
+          <option>Pelanggaran</option>
+          <option>Korupsi</option>
+          <option>Pelayanan Publik</option>
+          <option>Aduan Lainnya</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Deskripsi Laporan</label>
+        <textarea class="form-control" rows="4" id="deskripsi" required></textarea>
+      </div>
+      <a href="terima-kasih.html" type="submit" class="btn btn-gradient w-100">
+        <i class="bi-send-fill me-2"></i>Kirim Laporan
+      </a>
+    </form>
+  </section>
+
+  
+
+  <!-- Footer -->
+  <footer class="text-center py-4 text-muted mt-5">
+    <p>&copy; 2025 E-Report. Semua Hak Dilindungi.</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    const nav = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    const form = document.getElementById('laporanForm');
+    const loading = document.getElementById('loading');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Tampilkan loading
+      loading.style.display = 'flex';
+
+      try {
+        const randomNum = Math.floor(10000 + Math.random() * 90000);
+        const idLaporan = `LPR-2025-${randomNum}`;
+
+        const laporan = {
+          id: idLaporan,
+          nama: document.getElementById('nama').value,
+          email: document.getElementById('email').value,
+          kategori: document.getElementById('kategori').value,
+          deskripsi: document.getElementById('deskripsi').value,
+          status: 'Dalam Proses'
+        };
+
+        localStorage.setItem(idLaporan, JSON.stringify(laporan));
+
+        // Simulasi loading 2 detik
+        setTimeout(() => {
+          loading.style.display = 'none';
+          window.location.href = `terima-kasih.html?id=${idLaporan}`;
+        }, 2000);
+      } catch (err) {
+        console.error('Error:', err);
+        loading.style.display = 'none';
+        alert('Terjadi kesalahan saat mengirim laporan.');
+      }
+
+      // Fallback otomatis biar gak infinite loading
+      setTimeout(() => {
+        loading.style.display = 'none';
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
